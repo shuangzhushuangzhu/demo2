@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="format-detection" content="telephone=no,email=no,address=no" />
+    <title>观点鉴别 Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 顶部栏 -->
+      <header class="app-header">
+        <button class="icon-btn" data-action="back" aria-label="返回">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h1 class="app-title" data-title>观点鉴别</h1>
+        <button class="icon-btn" aria-label="更多">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        </button>
+      </header>
+
+      <!-- 页面容器 -->
+      <main class="view-container">
+        <!-- 列表页：观点鉴别 -->
+        <section id="view-home" class="view active" role="region" aria-label="观点鉴别">
+          <div class="filters">
+            <button class="chip is-active" data-filter="all">全部</button>
+            <button class="chip" data-filter="true">真实</button>
+            <button class="chip" data-filter="partial">部分真</button>
+            <button class="chip" data-filter="false">错误</button>
+          </div>
+          <ul id="feed-list" class="feed-list" aria-live="polite"></ul>
+        </section>
+
+        <!-- 搜索占位页：查个究竟 -->
+        <section id="view-search" class="view" role="region" aria-label="查个究竟">
+          <div class="search-hero">
+            <div class="search-input">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.2-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="search-box" type="search" placeholder="输入你想要核查的观点" />
+            </div>
+            <p class="muted">支持自然语言，如“每天喝8杯水是否科学？”</p>
+          </div>
+        </section>
+
+        <!-- 个人/订阅页 -->
+        <section id="view-profile" class="view" role="region" aria-label="我的订阅">
+          <div class="profile-empty">
+            <div class="empty-illu">🙂</div>
+            <p class="muted">还没有订阅任何话题</p>
+            <button class="btn primary" data-nav="search">去查个究竟</button>
+          </div>
+        </section>
+
+        <!-- 详情页 -->
+        <section id="view-detail" class="view detail" aria-label="观点详情" hidden>
+          <article id="detail-article" class="detail-article"></article>
+          <div class="detail-actions">
+            <button class="btn outline" data-action="follow">关注该观点</button>
+            <button class="btn primary" data-action="feedback">反馈</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- 底部导航 -->
+      <nav class="tabbar" role="tablist">
+        <button class="tab is-active" role="tab" aria-selected="true" data-nav="home">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 10l8-6 8 6v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4H8v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>观点鉴别</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-nav="search">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.2-3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>查个究竟</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-nav="profile">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm6 8a6 6 0 0 0-12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>我的订阅</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
